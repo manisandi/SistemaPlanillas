@@ -1,0 +1,231 @@
+﻿@{
+    ViewData["Title"] = "Permisos";
+}
+
+<div class="container">
+
+    <!-- FORMULARIO -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Solicitud de Permiso</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Empleado
+                    </label>
+
+                    <select class="form-select">
+                        <option>Seleccione un empleado</option>
+                    </select>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Fecha de Inicio
+                    </label>
+
+                    <input type="date"
+                           id="fechaInicio"
+                           class="form-control" />
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label">
+                        Fecha de Fin
+                    </label>
+
+                    <input type="date"
+                           id="fechaFin"
+                           class="form-control" />
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Cantidad de Días
+                    </label>
+
+                    <input type="number"
+                           id="dias"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <div class="col-md-4 mb-3">
+
+                    <label class="form-label">
+                        Goce Salarial
+                    </label>
+
+                    <select class="form-select">
+                        <option>Con Goce</option>
+                        <option>Sin Goce</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Motivo del Permiso
+                </label>
+
+                <textarea class="form-control"
+                          rows="4"></textarea>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Observaciones
+                </label>
+
+                <textarea class="form-control"
+                          rows="3"></textarea>
+
+            </div>
+
+            <div class="text-end">
+
+                <button class="btn btn-success">
+                    Enviar Solicitud
+                </button>
+
+                <button type="reset"
+                        class="btn btn-secondary">
+                    Limpiar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HISTORIAL -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0">
+                Historial de Solicitudes
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped table-hover table-bordered">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Fecha Inicio</th>
+                        <th>Fecha Fin</th>
+                        <th>Días</th>
+                        <th>Estado</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No hay solicitudes registradas.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    document.getElementById("fechaInicio")
+        .addEventListener("change", calcularDias);
+
+    document.getElementById("fechaFin")
+        .addEventListener("change", calcularDias);
+
+    function calcularDias() {
+
+        let fechaInicio = document.getElementById("fechaInicio");
+        let fechaFin = document.getElementById("fechaFin");
+        let dias = document.getElementById("dias");
+
+        let inicioValor = fechaInicio.value;
+        let finValor = fechaFin.value;
+
+        // Si no hay fecha de inicio, deshabilitar fecha final
+        if (inicioValor === "") {
+
+            fechaFin.disabled = true;
+            fechaFin.value = "";
+            dias.value = "";
+
+            return;
+        }
+
+        // La fecha final debe ser mayor que la inicial
+        let siguienteDia = new Date(inicioValor + "T00:00:00");
+
+        siguienteDia.setDate(siguienteDia.getDate() + 1);
+
+        let minimo = siguienteDia.toISOString().split("T")[0];
+
+        fechaFin.min = minimo;
+        fechaFin.disabled = false;
+
+        // Si la fecha final ya no es válida, limpiarla
+        if (finValor !== "" && finValor <= inicioValor) {
+
+            fechaFin.value = "";
+            dias.value = "";
+
+            return;
+        }
+
+        if (finValor === "") {
+            dias.value = "";
+            return;
+        }
+
+        // Calcular cantidad de días
+        let inicio = new Date(inicioValor + "T00:00:00");
+        let fin = new Date(finValor + "T00:00:00");
+
+        let diferencia = Math.floor(
+            (fin - inicio) / (1000 * 60 * 60 * 24)
+        ) + 1;
+
+        dias.value = diferencia;
+    }
+
+</script>
