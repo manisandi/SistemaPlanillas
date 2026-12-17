@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
@@ -22,31 +22,31 @@
                  class="logo-muni" />
 
             
-        <div class="texto-muni">
+            <div class="texto-muni">
 
-            <div class="municipalidad">
-                MUNICIPALIDAD DE
-            </div>
+                <div class="municipalidad">
+                    MUNICIPALIDAD DE
+                </div>
 
-            <div class="hojancha">
-                HOJANCHA
-            </div>
+                <div class="hojancha">
+                    HOJANCHA
+                </div>
 
-            <div class="subtitulo-muni">
-                Tierra de gente buena
+                <div class="subtitulo-muni">
+                    Tierra de gente buena
+                </div>
+
             </div>
 
         </div>
 
-         </div>
-
-    <div class="top-links">
-        <span>Servicio</span>
-        <span>•</span>
-        <span>Transparencia</span>
-        <span>•</span>
-        <span>Desarrollo</span>
-    </div>
+        <div class="top-links">
+            <span>Servicio</span>
+            <span>•</span>
+            <span>Transparencia</span>
+            <span>•</span>
+            <span>Desarrollo</span>
+        </div>
 
     </header>
 
@@ -59,15 +59,22 @@
 
             <ul class="nav flex-column">
 
+                <li class="nav-item mb-2"><a class="nav-link text-white" asp-controller="Planillas" asp-action="Index">Pago de planillas</a></li>
+                <li class="nav-item mb-2"><a class="nav-link text-white" asp-controller="Consultas" asp-action="Index">Consultas</a></li>
+                <li class="nav-item mb-2"><a class="nav-link text-white" asp-controller="HorasExtra" asp-action="Index">Horas extra</a></li>
+                <li class="nav-item mb-2"><a class="nav-link text-white" asp-controller="Incapacidades" asp-action="Index">Incapacidades</a></li>
+                <li class="nav-item mb-2"><a class="nav-link text-white" asp-controller="Asistencia" asp-action="Index">Asistencia</a></li>
+                <li class="nav-item mb-2"><a class="nav-link text-white" asp-controller="Aguinaldo" asp-action="Index">Aguinaldo</a></li>
+                <li class="nav-item mb-2"><a class="nav-link text-white" asp-controller="Liquidacion" asp-action="Index">Liquidaciones</a></li>
                 <li class="nav-item mb-2">
                     <a class="nav-link text-white"
                        asp-controller="Home"
                        asp-action="Index">
 
-                       <img src="~/images/pagina-de-inicio.png"
-         class="menu-icon" />
+                        <img src="~/images/pagina-de-inicio.png"
+                             class="menu-icon" />
 
-                         Inicio
+                        Inicio
                     </a>
                 </li>
 
@@ -76,10 +83,10 @@
                        asp-controller="Empleado"
                        asp-action="Index">
 
-                       <img src="~/images/empleado.png"
-         class="menu-icon" />
+                        <img src="~/images/empleado.png"
+                             class="menu-icon" />
 
-                          Empleados
+                        Empleados
                     </a>
                 </li>
 
@@ -88,10 +95,10 @@
                        asp-controller="Puesto"
                        asp-action="Index">
 
-                       <img src="~/images/maletin.png"
-         class="menu-icon" />
+                        <img src="~/images/maletin.png"
+                             class="menu-icon" />
 
-                         Puestos
+                        Puestos
                     </a>
                 </li>
 
@@ -100,10 +107,10 @@
                        asp-controller="Departamento"
                        asp-action="Index">
 
-                       <img src="~/images/Departamentos.png"
-         class="menu-icon" />
+                        <img src="~/images/Departamentos.png"
+                             class="menu-icon" />
 
-                         Departamentos
+                        Departamentos
                     </a>
                 </li>
 
@@ -118,15 +125,21 @@
                         Vacaciones
                     </a>
                 </li>
-          
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white"
+                       asp-controller="HomeEmpleado"
+                       asp-action="Index">
+                        Inicio de empleado
+                    </a>
+                </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link text-white"
-               asp-controller="MisVacaciones"
-               asp-action="Index">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white"
+                       asp-controller="MisVacaciones"
+                       asp-action="Index">
                         Mis Vacaciones
-            </a>
-        </li>
+                    </a>
+                </li>
                 <li class="nav-item mb-2">
                     <a class="nav-link text-white"
                        asp-controller="Permisos"
@@ -148,30 +161,30 @@
 
 
                 <li class="nav-item mb-2">
-    <a class="nav-link text-white"
-       asp-controller="Reportes"
-       asp-action="Index">
+                    <a class="nav-link text-white"
+                       asp-controller="Reportes"
+                       asp-action="Index">
 
-                       <img src="~/images/reporte.png"
-         class="menu-icon" />
+                        <img src="~/images/reporte.png"
+                             class="menu-icon" />
 
-        Reportes
+                        Reportes
 
-    </a>
-</li>
+                    </a>
+                </li>
 
-<li class="nav-item mb-2">
-    <a class="nav-link text-white"
-       asp-controller="Configuracion"
-       asp-action="Index">
+                <li class="nav-item mb-2">
+                    <a class="nav-link text-white"
+                       asp-controller="Configuracion"
+                       asp-action="Index">
         
-                       <img src="~/images/Configuracion.png"
-         class="menu-icon" />
+                        <img src="~/images/Configuracion.png"
+                             class="menu-icon" />
 
-      Configuración
+                        Configuración
 
-    </a>
-</li>
+                    </a>
+                </li>
             </ul>
 
         </div>

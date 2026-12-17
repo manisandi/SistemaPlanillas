@@ -56,6 +56,7 @@
 
     </div>
 
+
     <!-- FORMULARIO -->
 
     <div id="contenedorFormulario" style="display:none;">
@@ -66,136 +67,153 @@
                 <h4 class="mb-0">Solicitud de Permiso</h4>
             </div>
 
-            <div class="card-body">
+            <form asp-action="GuardarPermiso"
+                  method="post">
 
-                <div class="row">
+                <div class="card-body">
 
-                    <div class="col-md-6 mb-3">
+                    <div class="row">
 
-                        <label class="form-label">
-                            Empleado
-                        </label>
+                        <div class="col-md-6 mb-3">
 
-                        <select id="empleado"
-                                class="form-select">
+                            <label class="form-label">
+                                Empleado
+                            </label>
 
-                            <option value="">
-                                Seleccione un empleado
-                            </option>
+                            <select id="empleado"
+                                    name="idEmpleado"
+                                    class="form-select">
 
-                        </select>
+                                <option value="">
+                                    Seleccione un empleado
+                                </option>
+
+                                @foreach (var empleado in ViewBag.Empleados)
+                                {
+                                    <option value="@empleado.IdEmpleado">
+                                        @empleado.Nombre
+                                    </option>
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+
+                            <label class="form-label">
+                                Fecha de Inicio
+                            </label>
+
+                            <input type="date"
+                                   id="fechaInicio"
+                                   name="fechaInicio"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="col-md-3 mb-3">
+
+                            <label class="form-label">
+                                Fecha de Fin
+                            </label>
+
+                            <input type="date"
+                                   id="fechaFin"
+                                   name="fechaFin"
+                                   class="form-control" />
+
+                        </div>
 
                     </div>
 
-                    <div class="col-md-3 mb-3">
+                    <div class="row">
 
-                        <label class="form-label">
-                            Fecha de Inicio
-                        </label>
+                        <div class="col-md-4 mb-3">
 
-                        <input type="date"
-                               id="fechaInicio"
-                               class="form-control" />
+                            <label class="form-label">
+                                Cantidad de Días
+                            </label>
+
+                            <input type="number"
+                                   id="dias"
+                                   class="form-control"
+                                   readonly />
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <label class="form-label">
+                                Goce Salarial
+                            </label>
+
+                            <select id="goceSalarial"
+                                    name="goceSalarial"
+                                    class="form-select">
+
+                                <option value="">
+                                    Seleccione una opción
+                                </option>
+
+                                <option value="Con Goce">
+                                    Con Goce
+                                </option>
+
+                                <option value="Sin Goce">
+                                    Sin Goce
+                                </option>
+
+                            </select>
+
+                        </div>
 
                     </div>
 
-                    <div class="col-md-3 mb-3">
+                    <div class="mb-3">
 
                         <label class="form-label">
-                            Fecha de Fin
+                            Motivo del Permiso
                         </label>
 
-                        <input type="date"
-                               id="fechaFin"
-                               class="form-control" />
+                        <textarea id="motivo"
+                                  name="motivo"
+                                  class="form-control"
+                                  rows="4"></textarea>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Observaciones
+                        </label>
+
+                        <textarea id="observaciones"
+                                  class="form-control"
+                                  rows="3"></textarea>
+
+                    </div>
+
+                    <div class="text-end">
+
+                        <button id="btnEnviarSolicitud"
+                                type="submit"
+                                class="btn btn-success">
+                            Enviar Solicitud
+                        </button>
+
+                        <button id="btnLimpiar"
+                                type="button"
+                                class="btn btn-secondary">
+                            Limpiar
+                        </button>
 
                     </div>
 
                 </div>
 
-                <div class="row">
-
-                    <div class="col-md-4 mb-3">
-
-                        <label class="form-label">
-                            Cantidad de Días
-                        </label>
-
-                        <input type="number"
-                               id="dias"
-                               class="form-control"
-                               readonly />
-
-                    </div>
-
-                    <div class="col-md-4 mb-3">
-
-                        <label class="form-label">
-                            Goce Salarial
-                        </label>
-
-                        <select id="goceSalarial"
-                                class="form-select">
-
-                            <option value="">
-                                Seleccione una opción
-                            </option>
-
-                            <option>
-                                Con Goce
-                            </option>
-
-                            <option>
-                                Sin Goce
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                </div>
-
-                <div class="mb-3">
-
-                    <label class="form-label">
-                        Motivo del Permiso
-                    </label>
-
-                    <textarea id="motivo"
-                              class="form-control"
-                              rows="4"></textarea>
-
-                </div>
-
-                <div class="mb-4">
-
-                    <label class="form-label">
-                        Observaciones
-                    </label>
-
-                    <textarea id="observaciones"
-                              class="form-control"
-                              rows="3"></textarea>
-
-                </div>
-
-                <div class="text-end">
-
-                    <button id="btnEnviarSolicitud"
-                            type="button"
-                            class="btn btn-success">
-                        Enviar Solicitud
-                    </button>
-
-                    <button id="btnLimpiar"
-                            type="button"
-                            class="btn btn-secondary">
-                        Limpiar
-                    </button>
-
-                </div>
-
-            </div>
+            </form>
 
         </div>
 
@@ -247,39 +265,41 @@
 
 <script>
 
-    // Mostrar formulario
 
-    document.getElementById("btnMostrarFormulario")
-        .addEventListener("click", function () {
 
-            let formulario =
-                document.getElementById("contenedorFormulario");
+        // Mostrar / Ocultar formulario
 
-            let boton =
-                document.getElementById("btnMostrarFormulario");
+        document.getElementById("btnMostrarFormulario")
+            .addEventListener("click", function () {
 
-            if (formulario.style.display === "none") {
-                formulario.style.display = "block";
+                let formulario =
+                    document.getElementById("contenedorFormulario");
 
-                boton.textContent = "Cancelar Solicitud";
+                let boton =
+                    document.getElementById("btnMostrarFormulario");
 
-                boton.classList.remove("btn-primary");
+                if (formulario.style.display === "none") {
+                    formulario.style.display = "block";
 
-                boton.classList.add("btn-danger");
-            }
-            else {
-                formulario.style.display = "none";
+                    boton.textContent = "Cancelar Solicitud";
 
-                boton.textContent = "Solicitar Permiso";
+                    boton.classList.remove("btn-primary");
 
-                boton.classList.remove("btn-danger");
+                    boton.classList.add("btn-danger");
+                }
+                else {
+                    formulario.style.display = "none";
 
-                boton.classList.add("btn-primary");
-            }
+                    boton.textContent = "Solicitar Permiso";
 
-        });
+                    boton.classList.remove("btn-danger");
 
-    // Calcular días
+                    boton.classList.add("btn-primary");
+                }
+
+            });
+
+    // Calcular días automáticamente
 
     document.getElementById("fechaInicio")
         .addEventListener("change", calcularDias);
@@ -316,10 +336,6 @@
         }
 
         if (finValor < inicioValor) {
-            alert(
-                "La fecha final no puede ser menor que la fecha inicial."
-            );
-
             fechaFin.value = "";
             dias.value = "";
 
@@ -334,17 +350,17 @@
 
         let diferencia =
             Math.floor(
-                (fin - inicio) /
-                (1000 * 60 * 60 * 24)
+                (fin - inicio)
+                / (1000 * 60 * 60 * 24)
             ) + 1;
 
         dias.value = diferencia;
     }
 
-    // Validar y enviar
+    // Validación visual
 
     document.getElementById("btnEnviarSolicitud")
-        .addEventListener("click", function () {
+        .addEventListener("click", function (e) {
 
             let empleado =
                 document.getElementById("empleado").value;
@@ -366,6 +382,15 @@
 
             let esValido = true;
 
+            // Limpiar errores previos
+
+            document.querySelectorAll(".input-error")
+                .forEach(function (item) {
+
+                    item.classList.remove("input-error");
+
+                });
+
             // Empleado
 
             if (empleado === "") {
@@ -374,12 +399,8 @@
 
                 esValido = false;
             }
-            else {
-                document.getElementById("empleado")
-                    .classList.remove("input-error");
-            }
 
-            // Fecha Inicio
+            // Fecha inicio
 
             if (fechaInicio === "") {
                 document.getElementById("fechaInicio")
@@ -387,12 +408,8 @@
 
                 esValido = false;
             }
-            else {
-                document.getElementById("fechaInicio")
-                    .classList.remove("input-error");
-            }
 
-            // Fecha Fin
+            // Fecha fin
 
             if (fechaFin === "") {
                 document.getElementById("fechaFin")
@@ -400,22 +417,14 @@
 
                 esValido = false;
             }
-            else {
-                document.getElementById("fechaFin")
-                    .classList.remove("input-error");
-            }
 
-            // Goce Salarial
+            // Goce salarial
 
             if (goce === "") {
                 document.getElementById("goceSalarial")
                     .classList.add("input-error");
 
                 esValido = false;
-            }
-            else {
-                document.getElementById("goceSalarial")
-                    .classList.remove("input-error");
             }
 
             // Motivo
@@ -426,27 +435,20 @@
 
                 esValido = false;
             }
-            else {
-                document.getElementById("motivo")
-                    .classList.remove("input-error");
+
+            // Días
+
+            if (dias === "") {
+                document.getElementById("dias")
+                    .classList.add("input-error");
+
+                esValido = false;
             }
 
             if (!esValido) {
+                e.preventDefault();
                 return;
             }
-            alert("Solicitud enviada correctamente.");
-
-            document.getElementById("contenedorFormulario")
-                .style.display = "none";
-
-            let boton =
-                document.getElementById("btnMostrarFormulario");
-
-            boton.textContent = "Solicitar Permiso";
-
-            boton.classList.remove("btn-danger");
-
-            boton.classList.add("btn-primary");
 
         });
 
@@ -455,19 +457,33 @@
     document.getElementById("btnLimpiar")
         .addEventListener("click", function () {
 
-            document.getElementById("empleado").selectedIndex = 0;
+            document.getElementById("empleado")
+                .selectedIndex = 0;
 
-            document.getElementById("fechaInicio").value = "";
+            document.getElementById("fechaInicio")
+                .value = "";
 
-            document.getElementById("fechaFin").value = "";
+            document.getElementById("fechaFin")
+                .value = "";
 
-            document.getElementById("dias").value = "";
+            document.getElementById("dias")
+                .value = "";
 
-            document.getElementById("goceSalarial").selectedIndex = 0;
+            document.getElementById("goceSalarial")
+                .selectedIndex = 0;
 
-            document.getElementById("motivo").value = "";
+            document.getElementById("motivo")
+                .value = "";
 
-            document.getElementById("observaciones").value = "";
+            document.getElementById("observaciones")
+                .value = "";
+
+            document.querySelectorAll(".input-error")
+                .forEach(function (item) {
+
+                    item.classList.remove("input-error");
+
+                });
 
         });
 

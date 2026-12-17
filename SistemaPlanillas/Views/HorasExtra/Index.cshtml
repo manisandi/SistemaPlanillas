@@ -1,0 +1,31 @@
+@using System.Data
+@{ ViewData["Title"] = "Horas extra"; var empleados = (DataTable)ViewBag.Empleados; var registros = (DataTable)ViewBag.Registros; }
+<div class="container py-4">
+<h2>Horas extra</h2>
+@if (TempData["Ok"] != null) { <div class="alert alert-success">@TempData["Ok"]</div> }
+@if (TempData["Error"] != null) { <div class="alert alert-danger">@TempData["Error"]</div> }
+<div class="card p-4 mb-4"><h5>Nuevo registro</h5><form asp-action="Guardar" method="post"><div class="row g-3">
+<div class="col-md-4"><label class="form-label" for="id_empleado">Empleado</label><select class="form-select" id="id_empleado" name="id_empleado" required><option value="">Seleccione...</option>@foreach (DataRow e in empleados.Rows) { <option value="@e["id_empleado"]">@e["nombre"]</option> }</select></div>
+<div class="col-md-4"><label class="form-label" for="fecha">Fecha</label><input class="form-control" type="date" id="fecha" name="fecha" required /></div>
+<div class="col-md-4"><label class="form-label" for="horas">Horas</label><input class="form-control" type="number" id="horas" name="horas" step="0.01" min="0" required /></div>
+<div class="col-md-4"><label class="form-label" for="valor_hora">Valor ordinario por hora (₡)</label><input class="form-control" type="number" id="valor_hora" name="valor_hora" step="0.01" min="0" required /></div>
+<div class="col-md-4"><label class="form-label" for="motivo">Motivo</label><input class="form-control" type="text" id="motivo" name="motivo" /></div>
+</div><button type="submit" class="btn btn-primary mt-3">Guardar</button></form></div>
+<div class="table-responsive"><table class="table table-striped table-bordered"><thead><tr>
+@foreach (DataColumn c in registros.Columns) { <th>@c.ColumnName</th> }
+</tr></thead><tbody>
+@foreach (DataRow r in registros.Rows) { <tr>@foreach (var x in r.ItemArray) { <td>@x</td> }</tr> }
+</tbody></table></div></div>
+
+<h4>Revisión de solicitudes (simulación de roles)</h4>
+<p>Para probar el flujo, usa primero Jefatura y después RRHH. Las notificaciones quedan guardadas en MySQL.</p>
+@foreach (DataRow r in registros.Rows) {
+ var estado = r["Estado"].ToString();
+ if (estado == "Pendiente" || estado == "Aprobada jefatura") {
+  var etapa = estado == "Pendiente" ? "Jefatura" : "RRHH";
+  <div class="d-flex gap-2 align-items-center mb-2">
+   <span>Solicitud #@r["ID"] | @r["Empleado"] | @etapa</span>
+   <form asp-action="Resolver" method="post"><input type="hidden" name="id" value="@r["ID"]"/><input type="hidden" name="etapa" value="@etapa"/><button class="btn btn-success btn-sm" name="decision" value="Aprobada">Aprobar</button><button class="btn btn-danger btn-sm" name="decision" value="Rechazada">Rechazar</button></form>
+  </div>
+ }
+}

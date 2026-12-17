@@ -1,0 +1,4 @@
+@using System.Data
+@{ ViewData["Title"]="Consultas"; var dt=ViewBag.Datos as DataTable; }
+<div class="container py-4"><h2>Consultas</h2><form method="get"><select name="tabla" class="form-select mb-2"><option value="">Seleccione tabla...</option>@foreach(string t in ViewBag.Tablas){<option value="@t">@t</option>}</select><button class="btn btn-primary">Consultar</button></form>
+@if(dt!=null){<p>Primeros 500 registros de @ViewBag.Tabla</p><div class="table-responsive"><table class="table table-striped"><thead><tr>@foreach(DataColumn c in dt.Columns){<th>@c.ColumnName</th>}</tr></thead><tbody>@foreach(DataRow r in dt.Rows){<tr>@foreach(var x in r.ItemArray){<td>@x</td>}</tr>}</tbody></table></div>}</div>

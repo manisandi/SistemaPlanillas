@@ -1,0 +1,137 @@
+﻿@{
+    ViewData["Title"] = "Información del Empleado";
+
+    var empleados = ViewBag.Empleados;
+    var empleado = ViewBag.Empleado as Dictionary<string, object>;
+}
+
+<div class="container py-4">
+
+    <h2 class="mb-4">Información del Empleado</h2>
+
+    <!-- SELECCIONAR EMPLEADO -->
+    <div class="card shadow-sm border-0 p-4 mb-4">
+
+        <h5 class="mb-3">Seleccionar empleado</h5>
+
+        <form method="get" asp-action="Index">
+
+            <div class="row g-3">
+
+                <div class="col-md-9">
+
+                    <select name="idEmpleado"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Seleccione un empleado
+                        </option>
+
+                        @foreach (var item in empleados)
+                        {
+                            <option value="@item.IdEmpleado">
+                                @item.NombreCompleto
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Consultar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    @if (empleado != null)
+    {
+        <!-- INFORMACIÓN PERSONAL -->
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Información Personal</h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Nombre completo</label>
+                        <p class="form-control bg-light">
+                            @empleado["NombreCompleto"]
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Número de cédula</label>
+                        <p class="form-control bg-light">
+                            @empleado["Cedula"]
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- INFORMACIÓN LABORAL -->
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Información Laboral</h5>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Departamento</label>
+                        <p class="form-control bg-light">
+                            @empleado["Departamento"]
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Puesto</label>
+                        <p class="form-control bg-light">
+                            @empleado["Puesto"]
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-bold">Salario base</label>
+                        <p class="form-control bg-light">
+                            ₡@Convert.ToDecimal(empleado["SalarioBase"]).ToString("N2")
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Seleccione un empleado para visualizar su información.
+        </div>
+    }
+
+</div>
