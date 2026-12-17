@@ -1,0 +1,369 @@
+﻿@model SistemaPlanillas.Models.MisVacacionesViewModel
+
+@{
+    ViewData["Title"] = "Mis Vacaciones";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- ENCABEZADO -->
+    <div class="mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="bi bi-calendar-check"></i>
+            Mis Vacaciones
+        </h2>
+        <p class="text-muted">
+            Selecciona las fechas y envía tu solicitud.
+        </p>
+    </div>
+
+    <!-- MENSAJE -->
+    @if (TempData["Aviso"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show shadow-sm"
+             role="alert">
+
+            <i class="bi bi-info-circle-fill me-2"></i>
+
+            @TempData["Aviso"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
+        </div>
+    }
+
+
+
+
+    <!-- RESUMEN -->
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-calendar2-week fs-1 text-primary me-3"></i>
+                        <div>
+                            <p class="text-muted mb-1">
+                                Saldo disponible
+                            </p>
+                            <h3 class="fw-bold text-primary mb-0">
+                                @Model.SaldoDisponible días
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-hourglass-split fs-1 text-warning me-3"></i>
+                        <div>
+                            <p class="text-muted mb-1">
+                                Solicitudes pendientes
+                            </p>
+                            <h3 class="fw-bold mb-0">
+                                @Model.Solicitudes.Count(x => x.Estado == "Pendiente")
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-check-circle fs-1 text-success me-3"></i>
+                        <div>
+                            <p class="text-muted mb-1">
+                                Solicitudes aprobadas
+                            </p>
+                            <h3 class="fw-bold mb-0">
+                                @Model.Solicitudes.Count(x => x.Estado == "Aprobada")
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-header bg-primary text-white py-3">
+            <h5 class="mb-0">
+                <i class="bi bi-plus-circle me-2"></i>
+                Nueva solicitud de vacaciones
+            </h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-controller="MisVacaciones"
+                  asp-action="Index"
+                  method="post"
+                  id="formVacaciones">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="FechaInicio"
+                               class="form-label fw-semibold">
+                            Fecha de inicio
+                        </label>
+
+                        <input asp-for="FechaInicio"
+                               type="date"
+                               class="form-control"
+                               id="fechaInicio"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+                        <span asp-validation-for="FechaInicio"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="FechaFin"
+                               class="form-label fw-semibold">
+                            Fecha de finalización
+                        </label>
+
+                        <input asp-for="FechaFin"
+                               type="date"
+                               class="form-control"
+                               id="fechaFin"
+                               min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+
+                        <span asp-validation-for="FechaFin"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">
+                            Días solicitados
+                        </label>
+
+                        <input type="text"
+                               id="diasSolicitados"
+                               class="form-control bg-light"
+                               value="0"
+                               readonly />
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Observaciones"
+                           class="form-label fw-semibold">
+                        Observaciones
+                    </label>
+
+                    <textarea asp-for="Observaciones"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Escribe alguna observación (opcional)..."></textarea>
+                </div>
+
+                <div id="mensajeFechas"></div>
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <button type="reset"
+                            class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle"></i>
+                        Limpiar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnEnviar">
+                        <i class="bi bi-send"></i>
+                        Enviar solicitud
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-clock-history text-primary me-2"></i>
+                Historial de mis vacaciones
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Solicitud</th>
+                            <th>Fecha inicio</th>
+                            <th>Fecha final</th>
+                            <th>Días</th>
+                            <th>Observaciones</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.Solicitudes.Any())
+                        {
+                            @foreach (var solicitud in Model.Solicitudes)
+                            {
+                                <tr>
+                                    <td>
+                                        @solicitud.FechaSolicitud.ToString("dd/MM/yyyy")
+                                    </td>
+                                    <td>
+                                        @solicitud.FechaInicio.ToString("dd/MM/yyyy")
+                                    </td>
+                                    <td>
+                                        @solicitud.FechaFin.ToString("dd/MM/yyyy")
+                                    </td>
+                                    <td>
+                                        @solicitud.DiasSolicitados
+                                    </td>
+                                    <td>
+                                        @(solicitud.Observaciones ?? "Sin observaciones")
+                                    </td>
+                                    <td>
+                                        @if (solicitud.Estado == "Aprobada")
+                                        {
+                                            <span class="badge bg-success">Aprobada</span>
+                                        }
+                                        else if (solicitud.Estado == "Rechazada")
+                                        {
+                                            <span class="badge bg-danger">Rechazada</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">Pendiente</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+                                    <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
+                                    No tienes solicitudes registradas.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const inicio = document.getElementById("fechaInicio");
+            const fin = document.getElementById("fechaFin");
+            const dias = document.getElementById("diasSolicitados");
+            const mensaje = document.getElementById("mensajeFechas");
+            const boton = document.getElementById("btnEnviar");
+
+            function calcularDias() {
+
+                dias.value = "0";
+                mensaje.innerHTML = "";
+                boton.disabled = false;
+
+                if (!inicio.value || !fin.value) {
+                    return;
+                }
+
+                fin.min = inicio.value;
+
+                const fechaInicio = new Date(inicio.value + "T00:00:00");
+                const fechaFin = new Date(fin.value + "T00:00:00");
+
+                if (fechaFin <= fechaInicio) {
+
+                    mensaje.innerHTML =
+                        '<div class="alert alert-danger">' +
+                        'La fecha final debe ser posterior a la fecha inicial.' +
+                        '</div>';
+
+                    boton.disabled = true;
+                    return;
+                }
+
+                const diferencia = Math.round(
+                    (fechaFin - fechaInicio) / 86400000
+                ) + 1;
+
+                dias.value = diferencia;
+            }
+
+            inicio.addEventListener("change", calcularDias);
+            fin.addEventListener("change", calcularDias);
+
+            document.getElementById("formVacaciones")
+                .addEventListener("reset", function () {
+                    setTimeout(function () {
+                        fin.min = inicio.min;
+                        dias.value = "0";
+                        mensaje.innerHTML = "";
+                        boton.disabled = false;
+                    }, 0);
+                });
+
+            document.getElementById("formVacaciones")
+                .addEventListener("submit", function (e) {
+
+                    calcularDias();
+
+                    if (!inicio.value || !fin.value ||
+                        new Date(fin.value + "T00:00:00") <=
+                        new Date(inicio.value + "T00:00:00")) {
+
+                        e.preventDefault();
+                    }
+                });
+
+            calcularDias();
+        });
+    </script>
+}

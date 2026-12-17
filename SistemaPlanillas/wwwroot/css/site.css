@@ -159,3 +159,6 @@ body {
     margin-right: 10px;
     object-fit: contain;
 }
+.input-error {
+    border: 2px solid #dc3545 !important;
+}
